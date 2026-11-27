@@ -50,8 +50,8 @@ document.addEventListener('click', (event) => {
   const credentialButton = event.target.closest('[data-credential]');
   if (credentialButton) {
     const credential = credentials.find(({ id }) => id === credentialButton.dataset.credential);
-    const visual = credential.asset ? `<img class="credential-image" src="${credential.asset}" alt="${credential.title} certificate awarded to Jermaine Billones">` : `<div class="public-credential" role="group" aria-label="Public credential record"><span>${credential.type}</span><strong>${credential.title}</strong><p>Awarded to Jermaine D. Billones</p><small>${credential.issuer} / ${credential.date}</small></div>`;
-    dialog.openDialog(credentialButton, { title: credential.title, kicker: credential.type, html: `<p>${credential.issuer} / ${credential.date}</p>${visual}<p class="muted">Public credential record. Original certificate images can be attached without changing the site layout.</p>` });
+    const visual = `<a href="${credential.asset}" target="_blank" rel="noreferrer" aria-label="Open ${credential.title} certificate image in a new tab"><img class="credential-image" src="${credential.asset}" alt="${credential.title} certificate awarded to Jermaine Billones"></a>`;
+    dialog.openDialog(credentialButton, { title: credential.title, kicker: credential.type, html: `<p>${credential.issuer} / ${credential.date}</p>${visual}<p class="muted">Select the certificate to open the full-size public image.</p>` });
   }
 });
 
