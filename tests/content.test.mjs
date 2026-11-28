@@ -42,15 +42,30 @@ test('AppCon certificate is public and connected to LifeLine', () => {
   assert.equal(project.teamProject, true);
 });
 
-test('ten academic projects expose local paper previews and PDFs', () => {
+test('thirteen academic projects expose local paper previews and PDFs', () => {
   const papers = projects.filter(({ paper }) => paper);
-  assert.equal(papers.length, 10);
+  assert.equal(papers.length, 13);
   for (const project of papers) {
     assert.deepEqual(Object.keys(project.paper).sort(), ['label', 'pdf', 'preview']);
     assert.match(project.paper.preview, /\.png$/);
     assert.match(project.paper.pdf, /\.pdf$/);
     assert.ok(existsSync(join('dist', project.paper.preview)), `${project.id} preview is missing`);
     assert.ok(existsSync(join('dist', project.paper.pdf)), `${project.id} PDF is missing`);
+  }
+});
+
+test('remaining ML and deep-learning cards expose their local reports', () => {
+  const expected = {
+    'mental-health-risk': 'assets/projects/mental-health-risk/BILLONES_Exercise_PTM1_report.pdf',
+    'nlp-concepts': 'assets/projects/nlp-concepts/ExerciseWWP2_IntroductiontoNLP_BILLONES.pdf',
+    'customer-support-ocr': 'assets/projects/customer-support-ocr/Exercise PT-P1_Deep Learning (Neural Networks)_BILLONES.pdf',
+  };
+
+  for (const [id, pdf] of Object.entries(expected)) {
+    const project = projects.find((item) => item.id === id);
+    assert.equal(project.paper.pdf, pdf);
+    assert.ok(existsSync(join('dist', project.paper.preview)), `${id} preview is missing`);
+    assert.ok(existsSync(join('dist', project.paper.pdf)), `${id} PDF is missing`);
   }
 });
 

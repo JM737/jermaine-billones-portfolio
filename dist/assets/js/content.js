@@ -82,17 +82,38 @@ export const projects = [
   {
     id: 'mental-health-risk', title: 'Mental Health Risk Classification', category: 'Machine Learning', teamProject: false,
     summary: 'A logistic-regression study that merges public mental-health datasets and examines threshold selection and cross-validation.',
-    skills: ['Logistic Regression', 'K-Fold Cross-Validation', 'Threshold Tuning', 'Data Integration'], results: ['Seven source datasets examined', '73.17% accuracy at the 0.5 threshold'], evidence: [],
+    skills: ['Logistic Regression', 'K-Fold Cross-Validation', 'Threshold Tuning', 'Data Integration'],
+    results: ['Seven source datasets examined', '73.17% accuracy at the 0.5 threshold'],
+    paper: {
+      label: 'A Logistic Regression Approach for Identifying High-Risk Mental Health Factors',
+      preview: 'assets/projects/mental-health-risk/paper-preview.png',
+      pdf: 'assets/projects/mental-health-risk/BILLONES_Exercise_PTM1_report.pdf',
+    },
+    evidence: [],
   },
   {
     id: 'nlp-concepts', title: 'Natural Language Processing Concepts', category: 'Deep Learning', teamProject: false,
     summary: 'A practical study of preprocessing, tokenization, TF-IDF, generation controls, document analysis, and model guardrails.',
-    skills: ['NLP', 'TF-IDF', 'Tokenization', 'Prompt Parameters'], results: ['Text summarization tested', 'Guardrails and generation controls evaluated'], evidence: [],
+    skills: ['NLP', 'TF-IDF', 'Tokenization', 'Prompt Parameters'],
+    results: ['Text summarization tested', 'Guardrails and generation controls evaluated'],
+    paper: {
+      label: 'Application of Natural Language Processing and Concepts',
+      preview: 'assets/projects/nlp-concepts/paper-preview.png',
+      pdf: 'assets/projects/nlp-concepts/ExerciseWWP2_IntroductiontoNLP_BILLONES.pdf',
+    },
+    evidence: [],
   },
   {
     id: 'customer-support-ocr', title: 'Deep Learning for Customer Support', category: 'Deep Learning', teamProject: false,
     summary: 'A customer-support text classifier trained to identify positive, negative, and urgent messages, including ambiguous stress tests.',
-    skills: ['Neural Networks', 'Text Classification', 'Model Retraining', 'Error Analysis'], results: ['75% baseline accuracy', '80% accuracy on complex inputs after retraining'], evidence: [],
+    skills: ['Neural Networks', 'Text Classification', 'Model Retraining', 'Error Analysis'],
+    results: ['75% baseline accuracy', '80% accuracy on complex inputs after retraining'],
+    paper: {
+      label: 'Deep Learning Application: OCR for Customer Support',
+      preview: 'assets/projects/customer-support-ocr/paper-preview.png',
+      pdf: 'assets/projects/customer-support-ocr/Exercise PT-P1_Deep Learning (Neural Networks)_BILLONES.pdf',
+    },
+    evidence: [],
   },
   {
     id: 'neural-network-optimization', title: 'Neural Network Optimization and Transparency', category: 'Deep Learning', teamProject: false,
