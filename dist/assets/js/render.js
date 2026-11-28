@@ -3,11 +3,20 @@ const chips = (items) => items.map((item) => `<span class="chip">${escapeHtml(it
 
 export function renderProjectCard(project) {
   const resultList = project.results.map((result) => `<li>${escapeHtml(result)}</li>`).join('');
+  const paper = project.paper
+    ? `<a class="paper-preview" href="${escapeHtml(project.paper.pdf)}" target="_blank" rel="noreferrer" aria-label="Open ${escapeHtml(project.paper.label)} full paper PDF">
+      <img src="${escapeHtml(project.paper.preview)}" alt="${escapeHtml(project.paper.label)} first page preview" loading="lazy">
+    </a>`
+    : '';
+  const paperLink = project.paper
+    ? `<a class="text-button paper-link" href="${escapeHtml(project.paper.pdf)}" target="_blank" rel="noreferrer">View Full Paper PDF</a>`
+    : '';
   return `<article class="project-card" data-category="${escapeHtml(project.category)}">
+    ${paper}
     <div class="card-topline"><span>${escapeHtml(project.category)}</span>${project.teamProject ? '<span class="team-label">Team Project</span>' : ''}</div>
     <h3>${escapeHtml(project.title)}</h3><p>${escapeHtml(project.summary)}</p>
     <ul class="results">${resultList}</ul><div class="chips">${chips(project.skills)}</div>
-    <button class="text-button" type="button" data-project="${escapeHtml(project.id)}">View case study</button>
+    <div class="project-actions">${paperLink}<button class="text-button" type="button" data-project="${escapeHtml(project.id)}">View case study</button></div>
   </article>`;
 }
 

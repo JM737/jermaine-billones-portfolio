@@ -41,3 +41,20 @@ test('AppCon certificate is public and connected to LifeLine', () => {
   assert.ok(project.evidence.some(({ href }) => href === credential.asset));
   assert.equal(project.teamProject, true);
 });
+
+test('six academic projects expose local paper previews and PDFs', () => {
+  const papers = projects.filter(({ paper }) => paper);
+  assert.equal(papers.length, 6);
+  for (const project of papers) {
+    assert.deepEqual(Object.keys(project.paper).sort(), ['label', 'pdf', 'preview']);
+    assert.match(project.paper.preview, /\.png$/);
+    assert.match(project.paper.pdf, /\.pdf$/);
+    assert.ok(existsSync(join('dist', project.paper.preview)), `${project.id} preview is missing`);
+    assert.ok(existsSync(join('dist', project.paper.pdf)), `${project.id} PDF is missing`);
+  }
+});
+
+test('paper metadata does not alter established project results', () => {
+  const literacy = projects.find(({ id }) => id === 'literacy-rag');
+  assert.ok(literacy.results.includes('Top-k retrieval of 3–5'));
+});

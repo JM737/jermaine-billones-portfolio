@@ -34,3 +34,9 @@ test('minimum text sizes are explicit', () => {
   assert.match(base, /font-size:16px/);
   assert.doesNotMatch(layout, /font-size:(?:[0-9]|1[0-3])px/);
 });
+
+test('paper previews are contained and project actions remain responsive', () => {
+  assert.match(layout, /\.paper-preview\{/);
+  assert.match(layout, /\.paper-preview img\{[^}]*object-fit:contain/);
+  assert.match(layout, /\.project-actions\{[^}]*flex-wrap:wrap/);
+});

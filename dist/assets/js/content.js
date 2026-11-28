@@ -14,6 +14,11 @@ export const projects = [
     summary: 'A decision-support case study that turns nearly 300,000 retail transactions into customer-risk insights and a prioritized outreach plan.',
     skills: ['Python', 'Gradient Boosting', 'Data Cleaning', 'Dashboard Design', 'IEEE Writing'],
     results: ['299,725 modelling transactions', '0.693 test AUC', '73.9% recall', '43% capture in the highest-risk 30%'],
+    paper: {
+      label: 'Predicting and Prioritizing Dissatisfied Customers in Retail Transactions',
+      preview: 'assets/projects/retail-satisfaction-risk/paper-preview.png',
+      pdf: 'assets/projects/retail-satisfaction-risk/Group 7.1_IEEE_Billones_Cordova.pdf',
+    },
     evidence: [],
   },
   {
@@ -21,6 +26,11 @@ export const projects = [
     summary: 'A two-stage retrieval-augmented question-answering system that indexes educational PDFs and answers from retrieved evidence.',
     skills: ['Python', 'FAISS', 'all-MiniLM-L6-v2', 'Groq API', 'Prompt Engineering'],
     results: ['26-page source processed', '61 searchable chunks', '384-dimensional embeddings', 'Top-3 retrieval with page metadata'],
+    paper: {
+      label: 'A Document-Grounded Question-Answering System Using Retrieval-Augmented Generation',
+      preview: 'assets/projects/education-rag/paper-preview.png',
+      pdf: 'assets/projects/education-rag/BillonesJermaine_IEEE_Report_Education_RAG.pdf',
+    },
     evidence: [],
   },
   {
@@ -28,6 +38,11 @@ export const projects = [
     summary: 'A comparison of multinomial logistic regression and support vector machines for chemical-profile classification.',
     skills: ['Scikit-learn', 'SVM', 'Logistic Regression', 'GridSearchCV', 'StandardScaler'],
     results: ['80/20 stratified split', '99.29% peak test accuracy', '0.985 Cohen’s kappa'],
+    paper: {
+      label: 'Finetuning Multinomial Logistic Regression and Support Vector Machine for Comparison Analysis',
+      preview: 'assets/projects/model-fine-tuning/paper-preview.png',
+      pdf: 'assets/projects/model-fine-tuning/ExerPTF2ModelFineTuning_BillonesJermaine.pdf',
+    },
     evidence: [],
   },
   {
@@ -38,7 +53,14 @@ export const projects = [
   {
     id: 'data-cleaning', title: 'Impact of Data Cleaning on Model Performance', category: 'Machine Learning', teamProject: false,
     summary: 'A controlled comparison of raw and processed datasets using a cleaning pipeline for outliers, missing values, and inconsistent text.',
-    skills: ['Pandas', 'Data Cleaning', 'KNN', 'Preprocessing'], results: ['Baseline and optimized runs compared', 'Cleaned data reduced prediction confusion'], evidence: [],
+    skills: ['Pandas', 'Data Cleaning', 'KNN', 'Preprocessing'],
+    results: ['Baseline and optimized runs compared', 'Cleaned data reduced prediction confusion'],
+    paper: {
+      label: 'Impact of Data Cleaning to Predictive Model Performance',
+      preview: 'assets/projects/data-cleaning/paper-preview.png',
+      pdf: 'assets/projects/data-cleaning/_BIILLONES_WW2-datacleaning.pdf',
+    },
+    evidence: [],
   },
   {
     id: 'fitness-regression', title: 'Fitness Prediction with Linear Regression', category: 'Machine Learning', teamProject: false,
@@ -63,12 +85,26 @@ export const projects = [
   {
     id: 'neural-network-optimization', title: 'Neural Network Optimization and Transparency', category: 'Deep Learning', teamProject: false,
     summary: 'A systematic investigation of dataset diversity and hyperparameters across learning rates, optimizers, batch sizes, layers, activations, and dropout.',
-    skills: ['Neural Networks', 'Hyperparameter Tuning', 'Regularization', 'Loss-Curve Analysis'], results: ['64.69% validation accuracy', '58.98% F1-score in the optimized run'], evidence: [],
+    skills: ['Neural Networks', 'Hyperparameter Tuning', 'Regularization', 'Loss-Curve Analysis'],
+    results: ['64.69% validation accuracy', '58.98% F1-score in the optimized run'],
+    paper: {
+      label: 'Impact of Data Diversity on Neural Network Performance',
+      preview: 'assets/projects/neural-network-optimization/paper-preview.png',
+      pdf: 'assets/projects/neural-network-optimization/JERMAINE_IEEE_Report.pdf',
+    },
+    evidence: [],
   },
   {
     id: 'literacy-rag', title: 'Retrieval-Grounded Literacy Assistant', category: 'Deep Learning', teamProject: false,
     summary: 'A RAG pipeline grounded in literacy learning documents, evaluated for hallucination and fallback behavior.',
-    skills: ['ChromaDB', 'Sentence Embeddings', 'Chunking', 'Hallucination Analysis'], results: ['80% grounded response rate', '20% observed hallucination rate', 'Top-k retrieval of 3–5'], evidence: [],
+    skills: ['ChromaDB', 'Sentence Embeddings', 'Chunking', 'Hallucination Analysis'],
+    results: ['80% grounded response rate', '20% observed hallucination rate', 'Top-k retrieval of 3–5'],
+    paper: {
+      label: 'Hallucination Analysis of a Retrieval-Grounded Educational Literacy Assistant',
+      preview: 'assets/projects/literacy-rag/paper-preview.png',
+      pdf: 'assets/projects/literacy-rag/PT-M1-RAG_BILLONES.pdf',
+    },
+    evidence: [],
   },
   {
     id: 'lifeline-app', title: 'LifeLine Emergency Response App', category: 'Software Development', teamProject: true,

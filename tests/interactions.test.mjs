@@ -16,4 +16,29 @@ test('Escape is the only key that closes the dialog', () => {
 test('project without evidence does not render a broken evidence link', () => {
   const html = renderProjectCard({ id:'x', title:'X', category:'A', summary:'S', skills:['One'], results:[], evidence:[], teamProject:false });
   assert.doesNotMatch(html, /href=(?:"|')(?:undefined|null|)(?:"|')/);
+  assert.doesNotMatch(html, /paper-preview|paper-link/);
+});
+
+test('project paper renders a linked accessible preview and full PDF action', () => {
+  const html = renderProjectCard({
+    id: 'paper',
+    title: 'Paper Project',
+    category: 'Research',
+    summary: 'Summary',
+    skills: ['Testing'],
+    results: [],
+    evidence: [],
+    teamProject: false,
+    paper: {
+      label: 'Paper & <Evaluation>',
+      preview: 'assets/paper-preview.png',
+      pdf: 'assets/paper.pdf',
+    },
+  });
+  assert.match(html, /class="paper-preview"/);
+  assert.match(html, /src="assets\/paper-preview\.png"/);
+  assert.match(html, /href="assets\/paper\.pdf"/);
+  assert.match(html, /target="_blank" rel="noreferrer"/);
+  assert.match(html, /View Full Paper PDF/);
+  assert.match(html, /Paper &amp; &lt;Evaluation&gt;/);
 });
