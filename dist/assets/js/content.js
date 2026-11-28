@@ -109,7 +109,14 @@ export const projects = [
   {
     id: 'lifeline-app', title: 'LifeLine Emergency Response App', category: 'Software Development', teamProject: true,
     summary: 'A civic-tech mobile application for Mandaluyong City with one-tap police alerts and an AI emergency-assessment chatbot.',
-    skills: ['Mobile Development', 'Frontend Development', 'UI/UX', 'AI Integration'], results: ['AppCon 2024 Top 60 finalist'], evidence: [{ label: 'AppCon participation certificate', href: 'assets/certificates/appcon-2024-code-brew.jpg' }],
+    skills: ['Mobile Development', 'Frontend Development', 'UI/UX', 'AI Integration'],
+    results: ['AppCon 2024 Top 60 finalist'],
+    paper: {
+      label: 'LifeLine Research',
+      preview: 'assets/projects/lifeline-app/paper-preview.png',
+      pdf: 'assets/projects/lifeline-app/Lifeline Research.pdf',
+    },
+    evidence: [{ label: 'AppCon participation certificate', href: 'assets/certificates/appcon-2024-code-brew.jpg' }],
   },
 ];
 
