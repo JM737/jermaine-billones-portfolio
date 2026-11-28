@@ -16,16 +16,16 @@ export function renderProjectCard(project) {
     <div class="card-topline"><span>${escapeHtml(project.category)}</span>${project.teamProject ? '<span class="team-label">Team Project</span>' : ''}</div>
     <h3>${escapeHtml(project.title)}</h3><p>${escapeHtml(project.summary)}</p>
     <ul class="results">${resultList}</ul><div class="chips">${chips(project.skills)}</div>
-    <div class="project-actions">${paperLink}<button class="text-button" type="button" data-project="${escapeHtml(project.id)}">View case study</button></div>
+    <div class="project-actions">${paperLink}</div>
   </article>`;
 }
 
 export function renderCredentialCard(credential) {
-  const view = `<button class="text-button" type="button" data-credential="${escapeHtml(credential.id)}">View full certificate</button>`;
+  const view = `<a class="text-button credential-full-link" href="${escapeHtml(credential.asset)}" target="_blank" rel="noreferrer">Open full certificate</a>`;
   return `<article class="credential-card" data-category="${escapeHtml(credential.category)}">
-    <button class="credential-preview" type="button" data-credential="${escapeHtml(credential.id)}" aria-label="View ${escapeHtml(credential.title)} certificate at full size">
+    <a class="credential-preview" href="${escapeHtml(credential.asset)}" target="_blank" rel="noreferrer" aria-label="Open ${escapeHtml(credential.title)} certificate at full size">
       <img src="${escapeHtml(credential.asset)}" alt="${escapeHtml(credential.title)} certificate awarded to Jermaine Billones" loading="lazy">
-    </button>
+    </a>
     <div class="credential-type">${escapeHtml(credential.type)}</div><h3>${escapeHtml(credential.title)}</h3>
     <p>${escapeHtml(credential.issuer)}</p><time>${escapeHtml(credential.date)}</time><div class="chips">${chips(credential.skills)}</div>${view}
   </article>`;

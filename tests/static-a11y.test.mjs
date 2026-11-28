@@ -8,6 +8,7 @@ const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf
 const resume = await readFile(new URL('../dist/resume.html', import.meta.url), 'utf8');
 const base = await readFile(new URL('../dist/assets/css/base.css', import.meta.url), 'utf8');
 const layout = await readFile(new URL('../dist/assets/css/layout.css', import.meta.url), 'utf8');
+const app = await readFile(new URL('../dist/assets/js/app.js', import.meta.url), 'utf8');
 const resumeSkills = await readFile(new URL('../dist/assets/css/resume-skills.css', import.meta.url), 'utf8').catch(() => '');
 
 test('document has one primary heading and semantic landmarks', () => {
@@ -16,8 +17,8 @@ test('document has one primary heading and semantic landmarks', () => {
   assert.match(html, /class="skip-link"/);
 });
 
-test('professional destinations include resume, GitHub, and LinkedIn', () => {
-  assert.match(html, /resume\.html/);
+test('single-page portfolio includes resume PDF, GitHub, and LinkedIn', () => {
+  assert.match(html, /assets\/resume\/BILLONES_JERMAINE_RESUME\.pdf/);
   assert.equal((html.match(/github\.com\/JM737/g) || []).length, 1);
   assert.equal((html.match(/linkedin\.com\/in\/jermaine-billones/g) || []).length, 1);
   assert.match(html, /class="profile-links"/);
@@ -29,9 +30,9 @@ test('mobile navigation has an accessible control', () => {
   assert.match(html, /aria-expanded="false"/);
 });
 
-test('dialog and motion preferences are accessible', () => {
-  assert.match(html, /<dialog[^>]+aria-labelledby=/);
-  assert.match(html, /aria-label="Close dialog"/);
+test('direct links and motion preferences are accessible', () => {
+  assert.match(html, /id="projects"/);
+  assert.match(html, /id="credentials"/);
   assert.match(base, /:focus-visible/);
   assert.match(base, /prefers-reduced-motion:reduce/);
 });
@@ -119,9 +120,9 @@ test('resume uses the provided original SVG artwork instead of recreated 48px ic
   assert.match(kaggle, /<title>Kaggle<\/title>/);
 });
 
-test('resume keeps the same complete responsive navigation as the portfolio', () => {
-  assert.match(resume, /class="menu-button"[^>]+aria-controls="mobile-menu"[^>]+aria-expanded="false"/);
-  assert.match(resume, /id="mobile-menu"[\s\S]*?>Projects<[\s\S]*?>Credentials<[\s\S]*?>About<[\s\S]*?>Resume<[\s\S]*?>Contact</);
-  assert.doesNotMatch(resume, /class="site-header resume-nav"/);
-  assert.match(resume, /mobileMenu\.classList\.toggle\('open', !open\)/);
+test('portfolio uses section navigation and opens PDF resume directly', () => {
+  assert.match(html, /class="menu-button"[^>]+aria-controls="mobile-menu"[^>]+aria-expanded="false"/);
+  assert.match(html, /id="mobile-menu"[\s\S]*?href="#projects"[\s\S]*?href="#credentials"[\s\S]*?href="#education"/);
+  assert.doesNotMatch(html, /href="resume\.html"/);
+  assert.match(app, /mobileMenu\.classList\.toggle\('open', !open\)/);
 });
