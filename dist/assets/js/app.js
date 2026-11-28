@@ -2,12 +2,17 @@ import { projects, credentials } from './content.js';
 import { renderProjectCard, renderCredentialCard } from './render.js';
 import { categoriesFor, filterItems, emptyStateMarkup } from './filters.js';
 import { createDialogController } from './dialog.js';
+import { createNetworkBackground } from './network-background.js';
 
 const projectGrid = document.querySelector('#project-grid');
 const credentialGrid = document.querySelector('#credential-grid');
 const dialog = createDialogController(document.querySelector('#detail-dialog'));
 const menuButton = document.querySelector('.menu-button');
 const mobileMenu = document.querySelector('#mobile-menu');
+const networkCanvas = document.querySelector('.network-background');
+const networkBackground = networkCanvas ? createNetworkBackground(networkCanvas) : null;
+networkBackground?.start();
+window.addEventListener('pagehide', () => networkBackground?.destroy(), { once: true });
 menuButton.addEventListener('click', () => {
   const open = menuButton.getAttribute('aria-expanded') === 'true';
   menuButton.setAttribute('aria-expanded', String(!open));

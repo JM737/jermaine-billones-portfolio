@@ -1,0 +1,44 @@
+.resume-skills .skill-icon-list {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  column-gap: 2.5rem;
+  row-gap: 1.5rem;
+  max-width: none;
+}
+
+.resume-skills .skill-icon-list li {
+  min-height: 88px;
+  gap: 1.15rem;
+}
+
+.resume-skills .skill-logo {
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  object-fit: contain;
+}
+
+@media (max-width: 600px) {
+  .resume-skills .skill-icon-list {
+    grid-template-columns: repeat(2, minmax(150px, 1fr));
+    column-gap: 1rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .resume-skills .skill-icon-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .resume-skills .skill-icon-list {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.25rem 0.8rem;
+  }
+
+  .resume-skills .skill-logo {
+    width: 20px;
+    height: 20px;
+    flex-basis: 20px;
+  }
+}
