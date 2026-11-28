@@ -48,7 +48,14 @@ export const projects = [
   {
     id: 'knn-iris', title: 'KNN Classification with the Iris Dataset', category: 'Machine Learning', teamProject: false,
     summary: 'An exploration of how different neighbor values affect KNN classification, performance metrics, and confusion matrices.',
-    skills: ['Python', 'KNN', 'Scikit-learn', 'Matplotlib'], results: ['Three-class Iris classification', 'Performance and confusion-matrix analysis'], evidence: [],
+    skills: ['Python', 'KNN', 'Scikit-learn', 'Matplotlib'],
+    results: ['Three-class Iris classification', 'Performance and confusion-matrix analysis'],
+    paper: {
+      label: 'Integrating KNN Algorithm in Public Domain',
+      preview: 'assets/projects/knn-iris/paper-preview.png',
+      pdf: 'assets/projects/knn-iris/PT-P2-BILLONES_JERMAINE.pdf',
+    },
+    evidence: [],
   },
   {
     id: 'data-cleaning', title: 'Impact of Data Cleaning on Model Performance', category: 'Machine Learning', teamProject: false,
@@ -65,6 +72,11 @@ export const projects = [
   {
     id: 'fitness-regression', title: 'Fitness Prediction with Linear Regression', category: 'Machine Learning', teamProject: false,
     summary: 'A healthcare analytics study comparing simple and multiple linear regression after a full preprocessing pipeline.',
+    paper: {
+      label: 'Applying Linear Regression and Multiple Linear Regression Algorithm in Real-World Data',
+      preview: 'assets/projects/fitness-regression/paper-preview.png',
+      pdf: 'assets/projects/fitness-regression/Report.pdf',
+    },
     skills: ['Linear Regression', 'Feature Selection', 'Correlation Analysis', 'One-Hot Encoding'], results: ['2,000 synthetic records', 'MLR R² of 0.33'], evidence: [],
   },
   {
@@ -105,6 +117,18 @@ export const projects = [
       pdf: 'assets/projects/literacy-rag/PT-M1-RAG_BILLONES.pdf',
     },
     evidence: [],
+  },
+  {
+    id: 'jru-policy-rag', title: 'JRU Policy Information RAG Chatbot', category: 'Deep Learning', teamProject: true,
+    summary: 'A locally executed RAG chatbot that answers JRU student-policy questions from official university documents and compares chunking configurations.',
+    skills: ['Python', 'RAG', 'ChromaDB', 'all-MiniLM-L6-v2', 'Llama 3.1'],
+    results: ['4 official source documents', '19 evaluation questions', '7 chunking configurations', '399 measured responses'],
+    paper: {
+      label: 'Development and Chunking Optimization of a RAG-Based Chatbot for JRU Student Policy Information',
+      preview: 'assets/projects/jru-policy-rag/paper-preview.png',
+      pdf: 'assets/projects/jru-policy-rag/UnDev_Final_IEEE_Report.pdf',
+    },
+    evidence: [{ label: 'Research proposal PDF', href: 'assets/projects/jru-policy-rag/WW-M2-Proposal_UnDev.pdf' }],
   },
   {
     id: 'lifeline-app', title: 'LifeLine Emergency Response App', category: 'Software Development', teamProject: true,

@@ -42,9 +42,9 @@ test('AppCon certificate is public and connected to LifeLine', () => {
   assert.equal(project.teamProject, true);
 });
 
-test('seven academic projects expose local paper previews and PDFs', () => {
+test('ten academic projects expose local paper previews and PDFs', () => {
   const papers = projects.filter(({ paper }) => paper);
-  assert.equal(papers.length, 7);
+  assert.equal(papers.length, 10);
   for (const project of papers) {
     assert.deepEqual(Object.keys(project.paper).sort(), ['label', 'pdf', 'preview']);
     assert.match(project.paper.preview, /\.png$/);
@@ -52,6 +52,26 @@ test('seven academic projects expose local paper previews and PDFs', () => {
     assert.ok(existsSync(join('dist', project.paper.preview)), `${project.id} preview is missing`);
     assert.ok(existsSync(join('dist', project.paper.pdf)), `${project.id} PDF is missing`);
   }
+});
+
+test('newly documented machine-learning and JRU RAG projects expose their reports', () => {
+  const expected = {
+    'knn-iris': 'assets/projects/knn-iris/PT-P2-BILLONES_JERMAINE.pdf',
+    'fitness-regression': 'assets/projects/fitness-regression/Report.pdf',
+    'jru-policy-rag': 'assets/projects/jru-policy-rag/UnDev_Final_IEEE_Report.pdf',
+  };
+
+  for (const [id, pdf] of Object.entries(expected)) {
+    const project = projects.find((item) => item.id === id);
+    assert.equal(project.paper.pdf, pdf);
+    assert.ok(existsSync(join('dist', project.paper.preview)), `${id} preview is missing`);
+    assert.ok(existsSync(join('dist', project.paper.pdf)), `${id} PDF is missing`);
+  }
+
+  const jruRag = projects.find(({ id }) => id === 'jru-policy-rag');
+  const proposal = jruRag.evidence.find(({ label }) => label === 'Research proposal PDF');
+  assert.equal(proposal.href, 'assets/projects/jru-policy-rag/WW-M2-Proposal_UnDev.pdf');
+  assert.ok(existsSync(join('dist', proposal.href)));
 });
 
 test('LifeLine exposes its research paper and first-page preview', () => {
