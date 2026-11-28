@@ -13,7 +13,7 @@
 <a class="skip-link" href="#resume">Skip to resume</a>
 <header class="site-header"><nav class="nav container" aria-label="Primary navigation"><a class="brand" href="index.html#top">JB<span>.</span></a><button class="menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false">Menu</button><div class="nav-links" id="mobile-menu"><a href="index.html#projects">Projects</a><a href="index.html#credentials">Credentials</a><a href="index.html#about">About</a><a href="resume.html" aria-current="page">Resume</a><a href="index.html#contact">Contact</a></div></nav></header>
 <main class="resume container" id="resume">
-  <div class="resume-toolbar"><a href="index.html">← Back to portfolio</a><button class="button" id="print-resume" type="button" aria-label="Print or save resume as PDF">Print / Save PDF</button></div>
+  <div class="resume-toolbar"><a href="index.html">← Back to portfolio</a><a class="button" id="view-pdf-resume" href="assets/resume/BILLONES_JERMAINE_RESUME.pdf" target="_blank" rel="noreferrer" aria-label="View PDF resume in a new tab">View PDF Resume</a></div>
   <header class="resume-head">
     <h1>Jermaine D. Billones</h1>
     <p>Fourth-year BS Information Technology student / Aspiring Software Engineer</p>
@@ -52,7 +52,6 @@
 </main>
 <footer class="site-footer"><div class="container">Professional résumé · Jermaine D. Billones</div></footer>
 <script>
-  document.querySelector('#print-resume').addEventListener('click', () => window.print());
   const menuButton = document.querySelector('.menu-button');
   const mobileMenu = document.querySelector('#mobile-menu');
   menuButton.addEventListener('click', () => {

@@ -57,7 +57,7 @@ test('resume separates icon skills from text-only skills', () => {
   assert.match(resume, /data-skill-group="languages-frameworks"[^>]*class="skill-icon-list"/);
   assert.match(resume, /data-skill-group="tools"[^>]*class="skill-icon-list"/);
   assert.match(resume, /data-skill-group="data-ai"[^>]*class="skill-text-list"/);
-  assert.match(resume, /id="print-resume"/);
+  assert.match(resume, /id="view-pdf-resume"/);
 });
 
 test('data and AI resume skill group remains text-only', () => {
@@ -76,7 +76,14 @@ test('resume layout, icons, and print treatment are explicit', () => {
   assert.doesNotMatch(resume, /class="resume-sidebar"/);
   assert.match(layout, /\.skill-icon-list img\{[^}]*width:/);
   assert.match(layout, /@media print\{[\s\S]*background:#fff[\s\S]*color:#111/);
-  assert.match(layout, /@media print\{[\s\S]*#print-resume[\s\S]*display:none/);
+  assert.match(layout, /@media print\{[\s\S]*\.resume-toolbar[\s\S]*display:none/);
+});
+
+test('uploaded PDF resume opens from the web resume in a new tab', () => {
+  const pdfPath = 'assets/resume/BILLONES_JERMAINE_RESUME.pdf';
+  assert.ok(existsSync(join('dist', pdfPath)), 'PDF resume is missing');
+  assert.match(resume, /href="assets\/resume\/BILLONES_JERMAINE_RESUME\.pdf"[^>]+target="_blank"[^>]+rel="noreferrer"/);
+  assert.match(resume, />View PDF Resume<\/a>/);
 });
 
 test('resume uses local icons for the confirmed stack', () => {
