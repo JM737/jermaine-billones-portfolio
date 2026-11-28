@@ -53,17 +53,16 @@ test('portfolio exposes a decorative neural-network canvas', () => {
   assert.match(html, /class="hero-visual"/);
 });
 
-test('resume separates icon skills from text-only skills', () => {
+test('resume separates confirmed skills into language and tool icon groups', () => {
   assert.equal((resume.match(/<h1\b/g) || []).length, 1);
-  assert.match(resume, /data-skill-group="languages-frameworks"[^>]*class="skill-icon-list"/);
-  assert.match(resume, /data-skill-group="tools"[^>]*class="skill-icon-list"/);
-  assert.match(resume, /data-skill-group="data-ai"[^>]*class="skill-text-list"/);
+  assert.match(resume, /data-skill-group="languages-frameworks"[^>]*class="skill-icon-list(?:\s[^"]*)?"/);
+  assert.match(resume, /data-skill-group="tools"[^>]*class="skill-icon-list(?:\s[^"]*)?"/);
+  assert.doesNotMatch(resume, /data-skill-group="data-ai"/);
   assert.match(resume, /id="view-pdf-resume"/);
 });
 
-test('data and AI resume skill group remains text-only', () => {
-  const dataAi = resume.match(/<[^>]+data-skill-group="data-ai"[\s\S]*?<\/[^>]+>/)?.[0] || '';
-  assert.doesNotMatch(dataAi, /<img|<svg/);
+test('resume tool icons include the current logo presentation class', () => {
+  assert.match(resume, /data-skill-group="tools"[^>]*class="skill-icon-list skill-icon-list--logos"/);
 });
 
 test('professional AI design tokens and background layering are defined', () => {
@@ -96,7 +95,7 @@ test('resume uses local icons for the confirmed stack', () => {
   }
   assert.doesNotMatch(resume, /icons\/skills\/(?:rag|nlp|sql|flask|docker|mysql|aws)\.svg/);
   assert.doesNotMatch(resume, />SQL<|>Flask</);
-  assert.match(resume, /data-skill-group="tools"[^>]*class="skill-icon-list"/);
+  assert.match(resume, /data-skill-group="tools"[^>]*class="skill-icon-list(?:\s[^"]*)?"/);
 });
 
 test('resume skill logos use a normalized responsive presentation', () => {

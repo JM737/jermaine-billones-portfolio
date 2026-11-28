@@ -150,8 +150,7 @@ export const projects = [
       pdf: 'assets/projects/jru-policy-rag/UnDev_Final_IEEE_Report.pdf',
     },
     evidence: [{ label: 'Research proposal PDF', href: 'assets/projects/jru-policy-rag/WW-M2-Proposal_UnDev.pdf' }],
-  },
-  {
+  },  {
     id: 'lifeline-app', title: 'LifeLine Emergency Response App', category: 'Software Development', teamProject: true,
     summary: 'A civic-tech mobile application for Mandaluyong City with one-tap police alerts and an AI emergency-assessment chatbot.',
     skills: ['Mobile Development', 'Frontend Development', 'UI/UX', 'AI Integration'],
