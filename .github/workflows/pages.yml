@@ -26,11 +26,9 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload portfolio
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-pages-artifact@v3
         with:
-          name: github-pages
           path: dist
-          include-hidden-files: true
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
