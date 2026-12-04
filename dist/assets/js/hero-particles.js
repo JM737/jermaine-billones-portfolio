@@ -1,8 +1,7 @@
 (() => {
   const canvas = document.getElementById('hero-particles');
   const stage = document.querySelector('.hero-particles-stage');
-  const toggle = document.querySelector('[data-particles-toggle]');
-  if (!canvas || !stage || !toggle) return;
+  if (!canvas || !stage) return;
   const context = canvas.getContext('2d', { alpha: true });
   if (!context) {
     stage.closest('.hero-visual').hidden = true;
@@ -33,12 +32,10 @@
   let frame = 0;
   let lastTime = null;
   let lastDraw = -Infinity;
-  let paused = false;
-  let motionOverride = false;
   let inView = true;
   let pageHidden = false;
 
-  function wantsMotion() { return !paused && (!media.matches || motionOverride); }
+  function wantsMotion() { return !media.matches; }
   function canAnimate() { return wantsMotion() && inView && !pageHidden && !document.hidden; }
 
   function buildSurface() {
@@ -166,10 +163,6 @@
   }
 
   function reconcile() {
-    const playing = wantsMotion();
-    toggle.textContent = playing ? 'Pause' : 'Play';
-    toggle.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} particle animation`);
-    toggle.title = `${playing ? 'Pause' : 'Play'} particle animation`;
     if (!canAnimate()) stop();
     else if (!frame) frame = window.requestAnimationFrame(tick);
   }
@@ -191,13 +184,7 @@
   stage.addEventListener('pointerleave', resetPointer);
   stage.addEventListener('pointercancel', resetPointer);
   stage.addEventListener('pointerup', (event) => { if (event.pointerType === 'touch') resetPointer(); });
-  toggle.addEventListener('click', () => {
-    if (wantsMotion()) paused = true;
-    else { paused = false; motionOverride = media.matches; }
-    reconcile();
-  });
   media.addEventListener('change', () => {
-    motionOverride = false;
     resetPointer();
     reconcile();
   });
@@ -214,6 +201,5 @@
   }
 
   resize();
-  toggle.hidden = false;
   reconcile();
 })();

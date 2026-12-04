@@ -22,33 +22,35 @@ test('particle surface renders finite colored dots on a transparent canvas', () 
   assertInside(fixture, 440);
 });
 
-test('pause freezes both the flowing surface and pointer response until play', () => {
+test('reduced motion freezes the surface and pointer response', () => {
   const fixture = particleFixture();
   fixture.advance(30);
-  fixture.toggle.emit('click');
+  fixture.media.matches = !fixture.media.matches;
+  fixture.media.emit('change');
   const still = JSON.stringify(fixture.fills);
   assert.equal(fixture.pendingFrames, 0);
   fixture.stage.emit('pointermove', { clientX: 380, clientY: 100 });
   fixture.advance(30);
   assert.equal(JSON.stringify(fixture.fills), still);
-  assert.equal(fixture.toggle.attributes['aria-label'], 'Play particle animation');
-  fixture.toggle.emit('click');
+  fixture.media.matches = !fixture.media.matches;
+  fixture.media.emit('change');
   fixture.advance(30);
   assert.notEqual(JSON.stringify(fixture.fills), still);
 });
 
-test('reduced motion starts with a static sculpture and permits explicit play', () => {
+test('reduced motion starts static and responds to preference changes', () => {
   const fixture = particleFixture({ reducedMotion: true });
   assert.ok(fixture.dots.length > 0);
   assert.equal(fixture.pendingFrames, 0);
-  assert.equal(fixture.toggle.textContent, 'Play');
-  fixture.toggle.emit('click');
+  fixture.media.matches = !fixture.media.matches;
+  fixture.media.emit('change');
   assert.equal(fixture.pendingFrames, 1);
+  fixture.media.matches = true;
   fixture.media.emit('change');
   assert.equal(fixture.pendingFrames, 0);
 });
 
-test('hidden and off-screen surfaces stop rendering without forgetting a manual pause', () => {
+test('hidden and off-screen surfaces stop rendering while respecting reduced motion', () => {
   const fixture = particleFixture();
   fixture.intersect(false);
   assert.equal(fixture.pendingFrames, 0);
@@ -59,11 +61,11 @@ test('hidden and off-screen surfaces stop rendering without forgetting a manual 
   assert.equal(fixture.pendingFrames, 0);
   fixture.document.hidden = false;
   fixture.document.emit('visibilitychange');
-  fixture.toggle.emit('click');
+  fixture.media.matches = !fixture.media.matches;
+  fixture.media.emit('change');
   fixture.intersect(false);
   fixture.intersect(true);
   assert.equal(fixture.pendingFrames, 0);
-  assert.equal(fixture.toggle.textContent, 'Play');
 });
 
 test('the pointer changes the geometry at the same animation time', () => {

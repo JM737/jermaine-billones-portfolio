@@ -35,11 +35,10 @@ export function particleFixture({ size = 440, reducedMotion = false, pixelRatio 
   };
   const canvas = { width: 0, height: 0, getContext: () => context };
   const stage = eventTarget({ getBoundingClientRect: () => ({ left: 0, top: 0, width, height: width }) });
-  const toggle = eventTarget({ hidden: true, attributes: {}, setAttribute(name, value) { this.attributes[name] = value; } });
   const media = eventTarget({ matches: reducedMotion });
   const document = eventTarget({ hidden: false,
     getElementById: () => canvas,
-    querySelector: (selector) => selector === '.hero-particles-stage' ? stage : toggle,
+    querySelector: (selector) => selector === '.hero-particles-stage' ? stage : null,
   });
   const window = eventTarget({
     devicePixelRatio: pixelRatio,
@@ -51,7 +50,7 @@ export function particleFixture({ size = 440, reducedMotion = false, pixelRatio 
   });
   runInNewContext(source, { window, document });
   return {
-    canvas, context, stage, toggle, media, document, window,
+    canvas, context, stage, media, document, window,
     get fills() { return fills; },
     get paints() { return paints; },
     get pendingFrames() { return frames.size; },
