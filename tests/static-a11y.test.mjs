@@ -21,7 +21,7 @@ test('single-page portfolio includes resume PDF, GitHub, and LinkedIn', () => {
   assert.match(html, /assets\/resume\/BILLONES_JERMAINE_RESUME\.pdf/);
   assert.equal((html.match(/github\.com\/JM737/g) || []).length, 1);
   assert.equal((html.match(/linkedin\.com\/in\/jermaine-billones/g) || []).length, 1);
-  assert.match(html, /class="profile-links"/);
+  assert.match(html, /class="contact-links"[^>]*aria-label="Contact and professional profiles"/);
   assert.doesNotMatch(html, /class="button[^"]*"[^>]+(?:github\.com|linkedin\.com)/i);
 });
 
