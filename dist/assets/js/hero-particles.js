@@ -53,6 +53,7 @@
         points.push({
           x: ring * Math.cos(phi), y: latitude, z: ring * Math.sin(phi),
           ring, waveA: 3 * phi + 2 * theta, waveB: 5 * theta - 2 * phi,
+          waveC: 2 * phi + 4 * theta,
           twist: 3 * theta, color: clamp(Math.floor((1 - latitude) * .5 * COLOR_BANDS), 0, COLOR_BANDS - 1),
         });
       }
@@ -74,8 +75,12 @@
 
     for (let i = 0; i < points.length; i += 1) {
       const point = points[i];
-      const radial = 1 + .10 * Math.sin(point.waveA + time * .46) * point.ring
-        + .055 * Math.cos(point.waveB - time * .29);
+      // Keep a visible, continuously traveling deformation even when nobody
+      // is interacting with the globe. The pointer ripple below is additive.
+      const ambientWave = .12 * Math.sin(point.waveA + time * .62) * point.ring
+        + .06 * Math.cos(point.waveB - time * .43)
+        + .035 * Math.sin(point.waveC + time * .31);
+      const radial = 1 + ambientWave;
       const twist = .18 * Math.sin(point.twist + time * .24);
       const ct = Math.cos(twist), st = Math.sin(twist);
       const px = (point.x * ct - point.z * st) * radial;
