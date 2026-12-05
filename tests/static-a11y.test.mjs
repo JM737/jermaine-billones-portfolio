@@ -43,9 +43,9 @@ test('minimum text sizes are explicit', () => {
 });
 
 test('paper previews are contained and project actions remain responsive', () => {
-  assert.match(layout, /\.paper-preview\{/);
-  assert.match(layout, /\.paper-preview img\{[^}]*object-fit:contain/);
-  assert.match(layout, /\.project-actions\{[^}]*flex-wrap:wrap/);
+  assert.match(html, /<dialog id="project-dialog" aria-labelledby="dialog-title">/);
+  assert.match(layout, /\.paper-preview img\s*\{[^}]*object-fit:\s*contain/);
+  assert.match(layout, /\.project-actions\s*\{[^}]*flex-wrap:\s*wrap/);
 });
 
 test('portfolio exposes a decorative neural-network canvas', () => {

@@ -11,8 +11,10 @@ export const profile = {
 export const projects = [
   {
     id: 'jru-policy-rag', title: 'JRU Student Handbook RAG Chatbot', category: 'AI & Deep Learning', featured: true, teamProject: true,
+    overview: 'Answers student-policy questions using official JRU guides.',
     summary: 'A document-grounded chatbot that answers student-policy questions from official JRU handbooks and school guides, with a public Streamlit demo.',
     note: 'The public demo uses Groq-hosted GPT-OSS 20B. The paper reports results from the earlier Llama 3.1 8B experiment.',
+    workflow: ['JRU handbooks and guides', 'Retrieve relevant passages', 'Generate a grounded answer'],
     skills: ['Python', 'RAG', 'ChromaDB', 'all-MiniLM-L6-v2', 'Groq API'],
     results: ['4 official JRU source documents', '19 evaluation questions', '399 responses across 7 chunking configurations'],
     repository: 'https://github.com/JM737/JRU-Student-Handbook-RAG',
@@ -22,17 +24,21 @@ export const projects = [
       preview: 'assets/projects/jru-policy-rag/paper-preview.png',
       pdf: 'assets/projects/jru-policy-rag/UnDev_Final_IEEE_Report.pdf',
     },
+    evidence: [],
   },
   {
     id: 'egg-stakeholder-dss', title: 'Decision Support System for Poultry & Egg Stakeholders', category: 'Capstone Project', featured: true, teamProject: true,
     status: 'Capstone in progress',
-    summary: 'Developing a dynamic web decision-support platform for poultry and egg stakeholders across CALABARZON. Farmers submit weekly production data through QR-enabled forms; DA executives use dashboards for supply, price, and risk monitoring.',
+    overview: 'QR farm reporting and dashboards for the Department of Agriculture.',
+    summary: 'Developing a web-based decision support platform for poultry and egg stakeholders across CALABARZON. Farmers submit weekly production data through QR-enabled forms. Department of Agriculture executives use dashboards to monitor supply, prices, and risk.',
     skills: ['Decision Support', 'Data Analytics', 'Price Forecasting', 'QR Data Collection', 'Early-Warning Insights'],
     resultsLabel: 'Current scope',
     results: ['QR-enabled weekly farm production reporting', 'DA dashboard for supply and price monitoring', 'Risk forecasting and early-warning support'],
+    evidence: [],
   },
   {
     id: 'retail-satisfaction-risk', title: 'Customer Satisfaction Risk Analytics', category: 'Business Analytics', featured: true, teamProject: true,
+    overview: '299,725 transactions analyzed to prioritize customer outreach.',
     summary: 'A decision-support case study that turns nearly 300,000 retail transactions into customer-risk insights and a prioritized outreach plan.',
     skills: ['Python', 'Gradient Boosting', 'Data Cleaning', 'Dashboard Design', 'IEEE Writing'],
     results: ['299,725 modelling transactions', '0.693 test AUC', '73.9% recall', '43% capture in the highest-risk 30%'],
@@ -45,6 +51,7 @@ export const projects = [
   },
   {
     id: 'lifeline-app', title: 'LifeLine Emergency Response App', category: 'Software Development', featured: true, teamProject: true,
+    overview: 'One-tap emergency alerts for Mandaluyong City. AppCon 2024 Top 60 finalist.',
     summary: 'A civic-tech mobile application for Mandaluyong City with one-tap emergency alerts and an AI-assisted emergency assessment.',
     skills: ['Mobile Development', 'Frontend Development', 'UI/UX', 'AI Integration'],
     results: ['AppCon 2024 Top 60 finalist'],

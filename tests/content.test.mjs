@@ -9,17 +9,26 @@ test('profile exposes professional destinations', () => {
   assert.match(profile.linkedin, /linkedin\.com\/in\/jermaine-billones/);
 });
 
-test('projects follow the portfolio content contract', () => {
-  const required = ['id', 'title', 'category', 'summary', 'skills', 'results', 'evidence', 'teamProject'];
-  assert.ok(projects.length >= 11);
+test('selected projects lead with the chatbot and show the capstone second', () => {
+  const required = ['id', 'title', 'category', 'overview', 'summary', 'skills', 'results', 'evidence', 'teamProject'];
+  assert.deepEqual(projects.map(({ id }) => id), [
+    'jru-policy-rag',
+    'egg-stakeholder-dss',
+    'retail-satisfaction-risk',
+    'lifeline-app',
+  ]);
   for (const project of projects) {
     for (const key of required) assert.ok(key in project, `${project.id} missing ${key}`);
     assert.ok(Array.isArray(project.skills) && project.skills.length > 0);
     assert.ok(Array.isArray(project.results));
     assert.ok(Array.isArray(project.evidence));
   }
-  assert.equal(new Set(projects.map(({ id }) => id)).size, projects.length);
-  assert.equal(projects.some(({ id }) => id.includes('duplicate')), false);
+
+  const [chatbot, capstone] = projects;
+  assert.equal(chatbot.demo, 'https://undev-jru-rag-chatbot.streamlit.app/');
+  assert.equal(chatbot.repository, 'https://github.com/JM737/JRU-Student-Handbook-RAG');
+  assert.equal(capstone.status, 'Capstone in progress');
+  assert.equal(capstone.resultsLabel, 'Current scope');
 });
 
 test('credentials are categorized accurately', () => {
@@ -42,61 +51,19 @@ test('AppCon certificate is public and connected to LifeLine', () => {
   assert.equal(project.teamProject, true);
 });
 
-test('thirteen academic projects expose local paper previews and PDFs', () => {
-  const papers = projects.filter(({ paper }) => paper);
-  assert.equal(papers.length, 13);
-  for (const project of papers) {
-    assert.deepEqual(Object.keys(project.paper).sort(), ['label', 'pdf', 'preview']);
-    assert.match(project.paper.preview, /\.png$/);
-    assert.match(project.paper.pdf, /\.pdf$/);
-    assert.ok(existsSync(join('dist', project.paper.preview)), `${project.id} preview is missing`);
-    assert.ok(existsSync(join('dist', project.paper.pdf)), `${project.id} PDF is missing`);
-  }
-});
-
-test('remaining ML and deep-learning cards expose their local reports', () => {
+test('the chatbot, analytics project, and LifeLine expose their local reports and previews', () => {
   const expected = {
-    'mental-health-risk': 'assets/projects/mental-health-risk/BILLONES_Exercise_PTM1_report.pdf',
-    'nlp-concepts': 'assets/projects/nlp-concepts/ExerciseWWP2_IntroductiontoNLP_BILLONES.pdf',
-    'customer-support-ocr': 'assets/projects/customer-support-ocr/Exercise PT-P1_Deep Learning (Neural Networks)_BILLONES.pdf',
+    'jru-policy-rag': 'UnDev_Final_IEEE_Report.pdf',
+    'retail-satisfaction-risk': 'Group 7.1_IEEE_Billones_Cordova.pdf',
+    'lifeline-app': 'Lifeline Research.pdf',
   };
-
-  for (const [id, pdf] of Object.entries(expected)) {
-    const project = projects.find((item) => item.id === id);
-    assert.equal(project.paper.pdf, pdf);
-    assert.ok(existsSync(join('dist', project.paper.preview)), `${id} preview is missing`);
-    assert.ok(existsSync(join('dist', project.paper.pdf)), `${id} PDF is missing`);
+  const projectsWithReports = projects.filter(({ paper }) => paper);
+  assert.deepEqual(projectsWithReports.map(({ id }) => id), Object.keys(expected));
+  for (const { id, paper } of projectsWithReports) {
+    const directory = `assets/projects/${id}`;
+    assert.equal(paper.pdf, `${directory}/${expected[id]}`);
+    assert.equal(paper.preview, `${directory}/paper-preview.png`);
+    assert.ok(existsSync(join('dist', paper.preview)), `${id} preview is missing`);
+    assert.ok(existsSync(join('dist', paper.pdf)), `${id} PDF is missing`);
   }
-});
-
-test('newly documented machine-learning and JRU RAG projects expose their reports', () => {
-  const expected = {
-    'knn-iris': 'assets/projects/knn-iris/PT-P2-BILLONES_JERMAINE.pdf',
-    'fitness-regression': 'assets/projects/fitness-regression/Report.pdf',
-    'jru-policy-rag': 'assets/projects/jru-policy-rag/UnDev_Final_IEEE_Report.pdf',
-  };
-
-  for (const [id, pdf] of Object.entries(expected)) {
-    const project = projects.find((item) => item.id === id);
-    assert.equal(project.paper.pdf, pdf);
-    assert.ok(existsSync(join('dist', project.paper.preview)), `${id} preview is missing`);
-    assert.ok(existsSync(join('dist', project.paper.pdf)), `${id} PDF is missing`);
-  }
-
-  const jruRag = projects.find(({ id }) => id === 'jru-policy-rag');
-  const proposal = jruRag.evidence.find(({ label }) => label === 'Research proposal PDF');
-  assert.equal(proposal.href, 'assets/projects/jru-policy-rag/WW-M2-Proposal_UnDev.pdf');
-  assert.ok(existsSync(join('dist', proposal.href)));
-});
-
-test('LifeLine exposes its research paper and first-page preview', () => {
-  const project = projects.find(({ id }) => id === 'lifeline-app');
-  assert.equal(project.paper.label, 'LifeLine Research');
-  assert.equal(project.paper.preview, 'assets/projects/lifeline-app/paper-preview.png');
-  assert.equal(project.paper.pdf, 'assets/projects/lifeline-app/Lifeline Research.pdf');
-});
-
-test('paper metadata does not alter established project results', () => {
-  const literacy = projects.find(({ id }) => id === 'literacy-rag');
-  assert.ok(literacy.results.includes('Top-k retrieval of 3–5'));
 });

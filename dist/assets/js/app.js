@@ -1,6 +1,7 @@
 import { projects, credentials } from './content.js';
-import { renderProjectCard, renderCredentialCard } from './render.js';
+import { renderFeaturedProject, renderProjectRow, renderProjectDetails, renderCredentialCard } from './render.js';
 import { categoriesFor, filterItems, emptyStateMarkup } from './filters.js';
+import { createDialogController } from './dialog.js';
 import { createNetworkBackground } from './network-background.js';
 
 const projectGrid = document.querySelector('#project-grid');
@@ -17,7 +18,7 @@ window.addEventListener('pagehide', () => networkBackground?.destroy(), { once: 
 // Reveal content as it enters the viewport. The CSS keeps everything visible
 // when motion is reduced or IntersectionObserver is unavailable.
 const revealTargets = document.querySelectorAll(
-  '.section-head, .focus-card, .skills-strip, .project-card, .credential-card, .contact-panel'
+  '.section-head, .focus-card, .skills-strip, .credential-card, .contact-panel'
 );
 if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   revealTargets.forEach((element, index) => {
@@ -58,26 +59,30 @@ function renderFilters(container, items, label, render) {
   }
   container.setAttribute('aria-label', `${label} filters`);
 }
-function renderProjects(category = 'All') {
-  const visible = filterItems(projects, category);
-  projectGrid.innerHTML = visible.length ? visible.map(renderProjectCard).join('') : emptyStateMarkup('projects');
-  observeRenderedCards(projectGrid);
+function renderProjects() {
+  const [featuredProject, ...moreProjects] = projects;
+  projectGrid.innerHTML = `
+    ${renderFeaturedProject(featuredProject)}
+    <div class="more-projects">
+      <h3>More projects</h3>
+      ${moreProjects.map(renderProjectRow).join('')}
+    </div>`;
 }
-document.querySelectorAll('[data-project-anchor]').forEach((link) => {
-  link.addEventListener('click', (event) => {
-    const project = projects.find((item) => item.id === link.dataset.projectAnchor);
-    if (!project) return;
-    event.preventDefault();
-    const activeFilter = document.querySelector('#project-filters [aria-pressed="true"]');
-    if (activeFilter && activeFilter.textContent !== 'All' && activeFilter.textContent !== project.category) {
-      renderProjects('All');
-      document.querySelectorAll('#project-filters button').forEach((button) => button.setAttribute('aria-pressed', String(button.textContent === 'All')));
-    }
-    requestAnimationFrame(() => {
-      const card = [...projectGrid.querySelectorAll('.project-card')].find((item) => item.dataset.category === project.category && item.querySelector('h3')?.textContent === project.title);
-      card?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      card?.focus({ preventScroll: true });
-    });
+
+const { openDialog } = createDialogController(document.querySelector('#project-dialog'));
+projectGrid.addEventListener('click', (event) => {
+  const trigger = event.target.closest('[data-project-details]');
+  if (!trigger) return;
+  if (trigger.matches('a') && (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
+  const project = projects.find(({ id }) => id === trigger.dataset.projectDetails);
+  if (!project) return;
+
+  event.preventDefault();
+  const category = project.status || project.category;
+  openDialog(trigger, {
+    title: project.title,
+    kicker: project.teamProject ? `${category} · Team project` : category,
+    html: renderProjectDetails(project),
   });
 });
 function renderCredentials(category = 'All') {
@@ -265,7 +270,7 @@ credentialGrid.addEventListener('pointercancel', finishCredentialDrag);
 
 function observeRenderedCards(grid) {
   if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  grid.querySelectorAll('.project-card, .credential-card:not([data-loop-copy])').forEach((element, index) => {
+  grid.querySelectorAll('.credential-card:not([data-loop-copy])').forEach((element, index) => {
     element.classList.add('reveal-on-scroll');
     element.style.setProperty('--reveal-delay', `${Math.min(index % 3, 2) * 70}ms`);
     cardRevealObserver.observe(element);
@@ -283,11 +288,7 @@ const cardRevealObserver = 'IntersectionObserver' in window
     }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' })
   : null;
 
-document.addEventListener('click', (event) => {
-});
-
-renderProjects(); renderCredentials();
+renderProjects();
+renderCredentials();
 startCredentialMotion();
-const projectFilters = document.querySelector('#project-filters');
-if (projectFilters) renderFilters(projectFilters, projects, 'Project', renderProjects);
 renderFilters(document.querySelector('#credential-filters'), credentials, 'Credential', renderCredentials);
