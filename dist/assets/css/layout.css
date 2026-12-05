@@ -32,3 +32,8 @@ section[id],#contact{scroll-margin-top:92px}.network-background{position:fixed;i
 .credential-carousel:is(:hover,:focus-within) .credentials-grid{scroll-behavior:auto}
 .credentials-grid.is-auto-moving{scroll-snap-type:none;scroll-behavior:auto}
 
+
+/* Keep the flagship project's implementation and demo links easy to scan. */
+.project-detail-label{margin:.55rem 0 0;color:#dce6f2;font-size:.94rem}.project-note{margin:.25rem 0 .75rem;padding:.65rem .8rem;border-left:2px solid #55adff;background:rgba(22,136,255,.08);color:#c6d6e7;font-size:.85rem;line-height:1.55}.project-actions .button{text-decoration:none;font-size:.86rem;min-height:42px;padding:.55rem .75rem}.project-actions .paper-link{text-decoration:underline;text-underline-offset:.2em}.project-actions .project-demo-link{box-shadow:0 8px 24px rgba(22,136,255,.18)}
+
+@media(min-width:941px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

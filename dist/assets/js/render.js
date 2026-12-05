@@ -3,20 +3,28 @@ const chips = (items) => items.map((item) => `<span class="chip">${escapeHtml(it
 
 export function renderProjectCard(project) {
   const resultList = project.results.map((result) => `<li>${escapeHtml(result)}</li>`).join('');
+  const resultHeading = project.resultsLabel ? `<h4 class="project-detail-label">${escapeHtml(project.resultsLabel)}</h4>` : '';
   const paper = project.paper
     ? `<a class="paper-preview" href="${escapeHtml(project.paper.pdf)}" target="_blank" rel="noreferrer" aria-label="Open ${escapeHtml(project.paper.label)} full paper PDF">
       <img src="${escapeHtml(project.paper.preview)}" alt="${escapeHtml(project.paper.label)} first page preview" loading="lazy">
     </a>`
     : '';
   const paperLink = project.paper
-    ? `<a class="text-button paper-link" href="${escapeHtml(project.paper.pdf)}" target="_blank" rel="noreferrer">View Full Paper PDF</a>`
+    ? `<a class="text-button paper-link" href="${escapeHtml(project.paper.pdf)}" target="_blank" rel="noopener noreferrer">Read project paper</a>`
     : '';
+  const repositoryLink = project.repository
+    ? `<a class="button project-source-link" href="${escapeHtml(project.repository)}" target="_blank" rel="noopener noreferrer">Source code</a>`
+    : '';
+  const demoLink = project.demo
+    ? `<a class="button primary project-demo-link" href="${escapeHtml(project.demo)}" target="_blank" rel="noopener noreferrer">Live chatbot demo</a>`
+    : '';
+  const projectNote = project.note ? `<p class="project-note">${escapeHtml(project.note)}</p>` : '';
   return `<article class="project-card" data-category="${escapeHtml(project.category)}">
     ${paper}
-    <div class="card-topline"><span>${escapeHtml(project.category)}</span>${project.teamProject ? '<span class="team-label">Team Project</span>' : ''}</div>
+    <div class="card-topline"><span>${escapeHtml(project.category)}</span>${project.teamProject ? `<span class="team-label">${escapeHtml(project.status || 'Team Project')}</span>` : ''}</div>
     <h3>${escapeHtml(project.title)}</h3><p>${escapeHtml(project.summary)}</p>
-    <ul class="results">${resultList}</ul><div class="chips">${chips(project.skills)}</div>
-    <div class="project-actions">${paperLink}</div>
+    ${projectNote}${resultHeading}<ul class="results">${resultList}</ul><div class="chips">${chips(project.skills)}</div>
+    <div class="project-actions">${demoLink}${repositoryLink}${paperLink}</div>
   </article>`;
 }
 

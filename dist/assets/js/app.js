@@ -288,5 +288,6 @@ document.addEventListener('click', (event) => {
 
 renderProjects(); renderCredentials();
 startCredentialMotion();
-renderFilters(document.querySelector('#project-filters'), projects, 'Project', renderProjects);
+const projectFilters = document.querySelector('#project-filters');
+if (projectFilters) renderFilters(projectFilters, projects, 'Project', renderProjects);
 renderFilters(document.querySelector('#credential-filters'), credentials, 'Credential', renderCredentials);
