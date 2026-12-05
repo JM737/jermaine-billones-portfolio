@@ -203,6 +203,7 @@ section[id],#contact{scroll-margin-top:92px}.network-background{position:fixed;i
 }
 
 #project-dialog {
+  position: fixed;
   max-height: min(88vh, 47rem);
   overscroll-behavior: contain;
 }
