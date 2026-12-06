@@ -37,7 +37,7 @@ section[id],#contact{scroll-margin-top:92px}.network-background{position:fixed;i
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
-  background: radial-gradient(circle at 50% 34%, #2a4766, var(--surface-2) 72%);
+  background: #000;
   border: 1px solid #28435f;
   border-radius: 50%;
 }
